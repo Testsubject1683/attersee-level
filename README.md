@@ -1,42 +1,45 @@
 # attersee-level
 
-Water level monitoring for Lake Attersee (Attersee, Upper Austria), gauge **Kammer** (HZB-Nr. 205351, HD-Nr. 5290, Hydrographischer Dienst Oberösterreich).
+Water level and temperature monitoring for Lake Attersee (Upper Austria), using official data from the Hydrographischer Dienst Oberösterreich and eHYD.
 
 ## `attersee_kammer_wasserstand.html`
 
-Interactive graph — download the file and open it in any browser. No installation is required. The app fetches the latest 48 hours of 15-minute measurements directly from the official Upper Austrian OGD service every 15 minutes; the validated history and 12-month daily series are embedded as an offline fallback.
+Interactive graph — download the file and open it in any browser. No installation is required. The filename is retained for compatibility; the app now includes a **station selector** with three Attersee gauges:
 
-- Live water level and water temperature charts with mouse-wheel zoom down to hours, drag-to-pan, range buttons (10/20/50 years/all) and an overview navigation strip
-- Manual refresh button and live/offline status indicator; failed refreshes preserve the last successful data
-- Reference lines: Niederwasser NW 126 cm, Mittelwasser MW 146 cm, Hochwasser HW1–HW100 (175–255 cm)
-- Crosshair tooltips, Y-axis fit, and CSV export buttons (including live values) for Excel/LibreOffice
-- Latest raw reading badge (gauge zero 467.75 m ü.A.)
+- **Kammer** — HD 5290, HZB 205351
+- **Unterach am Attersee** — HD 5210, HZB 205328
+- **Weißenbach am Attersee (Seepegel)** — HD 5250, HZB 216002
 
-### Data coverage
+Switching stations updates the metadata, historical series, reference levels, gauge zero, live station ID, charts, and CSV exports together.
 
-| Series | Coverage | Source |
+- Live water level and temperature charts with mouse-wheel zoom down to hours, drag-to-pan, range buttons, and an overview navigation strip
+- Latest 48 hours of 15-minute measurements fetched directly from the official Upper Austrian OGD service every 15 minutes
+- Manual refresh and live/offline status; failed refreshes preserve the last successful data, and stale responses cannot overwrite a newly selected station
+- Station-specific NW/MW/HW reference lines, crosshair tooltips, Y-axis fit, and CSV exports including live values
+- Embedded validated history and 12-month daily snapshots as offline fallback
+
+### Station data coverage
+
+| Station | Validated water level history | Validated temperature history |
 |---|---|---|
-| Water level, validated daily means | 01/1977 – 18/05/2016 | [eHYD](https://ehyd.gv.at) (CC BY 4.0) |
-| Monthly min/max | 1977 – 05/2016 | eHYD |
-| Water temperature, monthly means | 1989 – 12/2023 | eHYD |
-| Raw daily mean/min/max (embedded snapshot) | last 12 months at generation time | [HD Oberösterreich](https://hydro.ooe.gv.at) (ungeprüfte Rohdaten) |
-| Live 15-minute water level and temperature | latest 48 hours, refreshed every 15 minutes | [Land OÖ OGD](https://www.land-oberoesterreich.gv.at/files/ogd/hydro/) (ungeprüfte Rohdaten) |
+| Kammer | Daily means and monthly min/max, 01/1977 – 18/05/2016 | Monthly means, 1989 – 12/2023 |
+| Unterach am Attersee | Daily means and monthly min/max, 01/1977 – 14/01/2016 | No eHYD monthly series; recent raw data and live values |
+| Weißenbach am Attersee (Seepegel) | No historical eHYD water-level series; recent raw data and live values | Monthly means, 06/2018 – 12/2023 |
 
-Note: the official open data has a gap for the water level between 19/05/2016 and 22/12/2025 (eHYD archive series ends in May 2016; HD OÖ online raw data only rolls 12 months back). The gap is shaded in the graph.
+All three stations include an embedded 12-month raw daily snapshot and live 15-minute data. Coverage gaps are identified in the app and shaded where applicable.
 
-### Live service and data sources
+### Live service
 
-The browser directly fetches these CORS-enabled official ZRXP text exports and parses the `SANR 5290` (Kammer) segments:
+The browser directly fetches these CORS-enabled official ZRXP text exports and parses the segment for the selected station (`SANR 5290`, `5210`, or `5250`):
 
 - Water level: `https://www.land-oberoesterreich.gv.at/files/ogd/hydro/HDOOE_Export_OG.zrxp`
 - Water temperature: `https://www.land-oberoesterreich.gv.at/files/ogd/hydro/HDOOE_Export_WT.zrxp`
 - Format documentation: `https://www.land-oberoesterreich.gv.at/files/ogd/hydro/ogw_beschreibung.pdf` (last 48 hours, 15-minute values, timestamps MEZ/UTC+1, `-777` means missing)
 
-Additional sources used for the embedded snapshot:
+### Embedded snapshot sources
 
-- eHYD CSV exports: `https://ehyd.gv.at/services/MessstellenExtraData/owf?id=205351&file=2` (daily means), `file=3`/`file=4` (monthly min/max), `file=5` (water temperature monthly means)
-- HD OÖ raw data: `https://hydro.ooe.gv.at/daten/internet/stations/OG/5290/S/week.json` (15-min, 8 days), `S/year.json` (daily, 12 months), `WT/year.json`, `S/ltv.json` (reference values)
-- Station metadata: `https://ehyd.gv.at/services/Messstellen/info?hzbnr=205351`
+- eHYD station metadata and CSV exports: `https://ehyd.gv.at/services/Messstellen/info?hzbnr=<HZB>` and `https://ehyd.gv.at/services/MessstellenExtraData/owf?id=<HZB>&file=<N>`
+- HD OÖ station data: `https://hydro.ooe.gv.at/daten/internet/stations/OG/<HD>/S/year.json`, `S/week.json`, `WT/year.json`, `WT/week.json`, and `S/ltv.json`
 
 The eHYD CSV and HD OÖ JSON endpoints do not send browser CORS headers, so those series remain embedded rather than being fetched directly by the HTML file.
 
