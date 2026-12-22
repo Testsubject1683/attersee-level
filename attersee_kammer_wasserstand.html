@@ -397,20 +397,28 @@ function linePath(g, xs, rows, getV, dom, maxGapDays) {
   const decimate = n > 2 * w;
   const cols = new Map();   // px col -> {sum,count,firstOff,lastOff}
   let d = "";
-  let pen = false, lastOff = null;
+  let pen = false, lastOff = null, previousOff = null;
   const flushCol = (col) => {
     const c = cols.get(col);
     if (!c || !c.count) return;
     const off = c.lastOff, v = c.sum / c.count;
     const x = xScale(g, offt(off)).toFixed(1), y = yScale(g, v, dom).toFixed(1);
-    if (pen && lastOff != null && (off - lastOff) <= maxGapDays) d += "L" + x + " " + y;
+    if (pen && lastOff != null && (decimate || (off - lastOff) <= maxGapDays)) d += "L" + x + " " + y;
     else d += "M" + x + " " + y;
     pen = true; lastOff = off;
   };
   let curCol = null;
   for (let i = i0; i <= i1; i++) {
     const off = xs[i], v = getV(rows[i]);
-    if (v == null) { if (decimate && curCol != null) { flushCol(curCol); cols.delete(curCol); curCol = null; pen = false; } continue; }
+    if (v == null) {
+      if (decimate && curCol != null) { flushCol(curCol); cols.delete(curCol); curCol = null; pen = false; }
+      previousOff = off;
+      continue;
+    }
+    if (decimate && previousOff != null && off - previousOff > maxGapDays) {
+      if (curCol != null) { flushCol(curCol); cols.delete(curCol); curCol = null; }
+      pen = false;
+    }
     if (!decimate) {
       const x = xScale(g, offt(off)).toFixed(1), y = yScale(g, v, dom).toFixed(1);
       if (pen && lastOff != null && (off - lastOff) <= maxGapDays) d += "L" + x + " " + y;
@@ -421,6 +429,7 @@ function linePath(g, xs, rows, getV, dom, maxGapDays) {
       if (col !== curCol) { if (curCol != null) flushCol(curCol); curCol = col; cols.set(col, { sum: 0, count: 0, lastOff: off }); }
       const c = cols.get(col); c.sum += v; c.count++; c.lastOff = off;
     }
+    previousOff = off;
   }
   if (decimate && curCol != null) flushCol(curCol);
   return d;
