@@ -13,10 +13,16 @@ Interactive graph — download the file and open it in any browser. No installat
 Switching stations updates the metadata, historical series, reference levels, gauge zero, live station ID, charts, and CSV exports together.
 
 - Live water level and temperature charts with mouse-wheel zoom down to hours, drag-to-pan, range buttons, and an overview navigation strip
+- Responsive phone layout with adaptive chart geometry, 44-pixel touch targets, wrapping controls and legends, and screen-clamped tooltips
+- Mobile +/− zoom buttons, one-finger horizontal panning, two-finger pinch zoom, touch overview navigation, and tap-to-show values; vertical swipes remain available for page scrolling
 - Latest 48 hours of 15-minute measurements fetched directly from the official Upper Austrian OGD service every 15 minutes
 - Manual refresh and live/offline status; failed refreshes preserve the last successful data, and stale responses cannot overwrite a newly selected station
 - Station-specific NW/MW/HW reference lines, crosshair tooltips, Y-axis fit, and CSV exports including live values and per-series source labels
 - Embedded validated history, yearbook daily tables, and 12-month daily snapshots as offline fallback
+
+### Mobile use
+
+On a phone, use one finger to pan horizontally and two fingers to pinch zoom. Tap a chart to inspect values; drag gestures do not open the popup. The overview strip supports touch as well, and the +/− buttons provide an alternative to pinch zoom. Charts and controls adapt at narrow widths, including 320-pixel screens, while vertical swipes can still scroll the page.
 
 ### Station data coverage
 

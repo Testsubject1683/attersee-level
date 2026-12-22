@@ -8,47 +8,90 @@
   :root { --ink:#1c2733; --muted:#5b6b7a; --line:#d7dee5; --blue:#1464b4; --band:#cfe3f5;
           --raw:#d95f02; --rawband:#fde3cf; --teal:#0e8a8a; --yearbook:#6d2a4d; --live:#16856b; --bg:#ffffff; }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust:100%; }
   body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink);
          margin:0; background:#f4f6f8; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 40px; }
-  header.card, section.card { background:var(--bg); border:1px solid var(--line);
+  .wrap { width:100%; max-width:1180px; margin:0 auto; padding:18px 16px 40px; }
+  header.card, section.card { min-width:0; background:var(--bg); border:1px solid var(--line);
          border-radius:10px; padding:14px 18px; margin-bottom:14px; }
-  h1 { font-size:20px; margin:0 0 4px; }
-  h2 { font-size:15px; margin:0 0 8px; }
-  .sub { color:var(--muted); font-size:13px; line-height:1.5; }
+  h1 { font-size:20px; margin:0 0 4px; overflow-wrap:anywhere; }
+  h2 { font-size:15px; margin:0 0 8px; line-height:1.35; }
+  .sub { color:var(--muted); font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+  code, a { overflow-wrap:anywhere; }
   .badge { display:inline-block; background:var(--blue); color:#fff; border-radius:6px;
            padding:4px 10px; font-size:14px; font-weight:600; margin-right:8px; }
   .badge.raw { background:var(--raw); }
   .badge.live { background:var(--live); }
+  .latestLine { margin-top:10px; }
+  #latestAbs { overflow-wrap:anywhere; }
   #liveStatus { margin-top:8px; font-size:12px; }
   #liveStatus.live { color:#187a3c; }
   #liveStatus.offline { color:#8a5a00; }
   .controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:10px 0 6px; }
   .stationPicker { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
   select { font:inherit; font-size:14px; color:var(--ink); background:#fff; border:1px solid var(--line);
-           border-radius:6px; padding:6px 10px; max-width:100%; }
-  button { border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 12px;
-           font-size:13px; cursor:pointer; color:var(--ink); }
+           border-radius:6px; padding:6px 10px; max-width:100%; min-width:0; }
+  button { min-width:0; min-height:36px; border:1px solid var(--line); background:#fff; border-radius:6px;
+           padding:6px 12px; font-size:13px; line-height:1.25; white-space:normal; cursor:pointer;
+           color:var(--ink); touch-action:manipulation; }
   button:hover { background:#eef3f8; }
   button.active { background:var(--blue); color:#fff; border-color:var(--blue); }
+  button:focus-visible, select:focus-visible { outline:3px solid rgba(20,100,180,.35); outline-offset:2px; }
   .refs { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted);
           align-items:center; margin:4px 0; }
-  .refs label { display:flex; gap:4px; align-items:center; cursor:pointer; }
+  .refs label { display:flex; gap:5px; align-items:center; cursor:pointer; min-width:0; }
+  .refs input { flex:0 0 auto; margin:0; }
   .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--muted);
             margin:6px 0 2px; }
+  .legend > span { min-width:0; overflow-wrap:anywhere; }
   .sw { display:inline-block; width:22px; height:4px; vertical-align:middle; margin-right:5px; }
   .sw.band { height:10px; }
-  .chartbox { position:relative; }
-  svg { display:block; width:100%; user-select:none; }
+  .chartbox { position:relative; min-width:0; max-width:100%; }
+  svg { display:block; width:100%; max-width:100%; user-select:none; -webkit-user-select:none; }
+  .chartbox svg { touch-action:pan-y; }
+  #overview { touch-action:pan-y; cursor:pointer; }
   .tooltip { position:absolute; display:none; pointer-events:none; background:rgba(255,255,255,.97);
              border:1px solid var(--line); border-radius:6px; padding:8px 10px; font-size:12px;
-             box-shadow:0 2px 10px rgba(0,0,0,.12); z-index:5; white-space:nowrap; }
+             box-shadow:0 2px 10px rgba(0,0,0,.12); z-index:5; white-space:nowrap;
+             max-width:calc(100% - 16px); overflow-wrap:anywhere; }
   .tooltip b { font-size:13px; }
-  .hint { font-size:12px; color:var(--muted); margin-top:6px; }
-  footer { font-size:12px; color:var(--muted); line-height:1.7; }
+  .hint { font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5; }
+  footer { min-width:0; font-size:12px; color:var(--muted); line-height:1.7; overflow-wrap:anywhere; }
   footer a { color:var(--blue); }
   .gapnote { fill:#8a5a00; font-size:11px; }
-  @media (max-width:640px){ h1{font-size:17px;} }
+  @media (pointer:coarse) {
+    button, select { min-height:44px; }
+    .refs label { min-height:44px; }
+    .refs input { width:18px; height:18px; }
+    .tooltip { white-space:normal; }
+  }
+  @media (max-width:640px) {
+    .wrap { padding:10px 8px 24px; }
+    header.card, section.card { padding:12px 10px; border-radius:8px; margin-bottom:10px; }
+    h1 { font-size:18px; }
+    h2 { font-size:16px; }
+    .sub { font-size:12px; }
+    .stationPicker { display:block; }
+    .stationPicker label { display:block; margin-bottom:6px; }
+    .stationPicker select { width:100%; font-size:16px; }
+    .latestLine { display:flex; flex-direction:column; align-items:flex-start; gap:5px; }
+    .badge { margin-right:0; }
+    #rangeBtns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    #rangeBtns button { width:100%; min-height:44px; padding:8px 5px; font-size:12px; }
+    #rangeBtns .controlSpacer { display:none; }
+    #refreshLive, #csvW, #csvT { grid-column:1 / -1; }
+    .refs { gap:4px 12px; }
+    .refs label { min-height:44px; }
+    .refs input { width:18px; height:18px; }
+    .legend { gap:8px 12px; font-size:11px; line-height:1.45; }
+    .tooltip { white-space:normal; font-size:12px; line-height:1.45; }
+    .hint { font-size:11px; }
+    footer { font-size:11px; }
+  }
+  @media (max-width:360px) {
+    #rangeBtns { grid-template-columns:1fr; }
+    #refreshLive, #csvW, #csvT { grid-column:1; }
+  }
 </style>
 </head>
 <body>
@@ -61,7 +104,7 @@
     <select id="stationSelect"></select>
   </div>
   <div class="sub" id="stationMeta"></div>
-  <div style="margin-top:10px">
+  <div class="latestLine">
     <span class="badge raw" id="latestBadge">–</span>
     <span class="sub" id="latestAbs"></span>
   </div>
@@ -75,9 +118,11 @@
     <button data-y="20">20 Jahre</button>
     <button data-y="50">50 Jahre</button>
     <button data-y="all" class="active">Gesamter Zeitraum</button>
+    <button id="zoomOut" type="button" title="Zeitbereich vergrößern" aria-label="Zeitbereich vergrößern">−</button>
+    <button id="zoomIn" type="button" title="Zeitbereich verkleinern" aria-label="Zeitbereich verkleinern">+</button>
     <button id="fitY" title="Y-Achse an sichtbaren Bereich anpassen">Y ansicht anpassen</button>
     <button id="resetBtn">Zurücksetzen</button>
-    <span style="flex:1"></span>
+    <span class="controlSpacer" style="flex:1"></span>
     <button id="refreshLive">Live-Daten aktualisieren</button>
     <button id="csvW">CSV Wasserstand ↓</button>
     <button id="csvT">CSV Wassertemperatur ↓</button>
@@ -97,8 +142,8 @@
   <div class="chartbox">
     <svg id="overview" height="64" aria-label="Übersicht"></svg>
   </div>
-  <div class="hint">Navigation: Mausrad = zoomen · Ziehen = verschieben · Doppelklick = Gesamtansicht ·
-    im Übersichtsbalken klicken/ziehen = springen. Berührung: Buttons über dem Diagramm.</div>
+  <div class="hint">Navigation: Mausrad oder +/− = zoomen · Ziehen = verschieben · Doppelklick = Gesamtansicht ·
+    Tippen = Werte anzeigen. Touch: ein Finger verschiebt, zwei Finger zoomen; der Übersichtsbalken ist ebenfalls berührbar.</div>
 </section>
 
 <section class="card">
@@ -244,6 +289,12 @@ function resetLive() {
   live.fetchedAt = null;
 }
 
+function hideTooltips() {
+  for (const id of ["ttW", "ttT"]) $(id).style.display = "none";
+  chartW.gCross.innerHTML = "";
+  chartT.gCross.innerHTML = "";
+}
+
 function updateStationMeta() {
   $("stName").textContent = current.name;
   document.title = "Attersee – " + current.name + " (HZB " + current.hzb + ")";
@@ -287,6 +338,7 @@ function switchStation(id) {
   loadGeneration++;
   liveLoading = false;
   current = next;
+  hideTooltips();
   resetLive();
   rebuildStation();
   buildRefBoxes();
@@ -303,7 +355,7 @@ function makeChart(svgId, height) {
   const svg = $(svgId);
   const M = { l: 56, r: 16, t: 12, b: 26 };
   const g = {
-    svg, M, height,
+    svg, M, height, defaultHeight: height, mobileHeight: svgId === "chartW" ? 340 : 220,
     plotW: 0, plotH: height - M.t - M.b,
     gBand: el("g", {}, svg), gGap: el("g", {}, svg), gRef: el("g", {}, svg),
     gLine: el("g", {}, svg), gAx: el("g", {}, svg), gCross: el("g", {}, svg),
@@ -314,6 +366,17 @@ const chartW = makeChart("chartW", 430);
 const chartT = makeChart("chartT", 200);
 
 function widthOf(g) { return g.svg.clientWidth || g.svg.parentNode.clientWidth || 800; }
+function updateChartGeometry() {
+  for (const g of [chartW, chartT]) {
+    const narrow = widthOf(g) <= 640;
+    g.M.l = narrow ? 44 : 56;
+    g.M.r = narrow ? 10 : 16;
+    g.M.b = narrow ? 42 : 26;
+    g.height = narrow ? g.mobileHeight : g.defaultHeight;
+    g.svg.setAttribute("height", g.height);
+    g.plotH = g.height - g.M.t - g.M.b;
+  }
+}
 
 function xScale(g, ms) {
   return g.M.l + (ms - view.x0) / (view.x1 - view.x0) * g.plotW;
@@ -409,53 +472,55 @@ function niceStep(span, targetCount, steps) {
 function drawAxes(g, dom, isTemp) {
   const gAx = g.gAx;
   gAx.innerHTML = "";
-  const W = widthOf(g); g.plotW = W - g.M.l - g.M.r;
-  // y ticks
-  const yStep = niceStep(dom[1] - dom[0], 6, [5, 10, 20, 25, 50, 100]);
+  const W = widthOf(g), narrow = W <= 640, axisFont = narrow ? 10 : 11;
+  g.plotW = W - g.M.l - g.M.r;
+  const yStep = niceStep(dom[1] - dom[0], narrow ? 4 : 6, [5, 10, 20, 25, 50, 100]);
   for (let v = Math.ceil(dom[0] / yStep) * yStep; v <= dom[1]; v += yStep) {
     const y = yScale(g, v, dom);
     el("line", { x1: g.M.l, x2: W - g.M.r, y1: y, y2: y, stroke: "#e7edf2", "stroke-width": 1 }, gAx);
-    const t = el("text", { x: g.M.l - 7, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#5b6b7a" }, gAx);
+    const t = el("text", { x: g.M.l - 7, y: y + 4, "text-anchor": "end", "font-size": axisFont, fill: "#5b6b7a" }, gAx);
     t.textContent = fmtNum(v);
   }
-  // x ticks
   const spanMs = view.x1 - view.x0, spanDays = spanMs / DAY;
   const y0 = new Date(view.x0), y1 = new Date(view.x1);
+  const labelY = g.height - g.M.b + (narrow ? 18 : 16);
+  const label = (x, value, rotate) => {
+    const attrs = { x, y: labelY, "text-anchor": rotate ? "end" : "middle", "font-size": axisFont, fill: "#5b6b7a" };
+    if (rotate) attrs.transform = "rotate(-30 " + x + " " + labelY + ")";
+    const t = el("text", attrs, gAx);
+    t.textContent = value;
+  };
   if (spanMs <= 3 * DAY) {
-    const stepMs = niceStep(spanMs / 3600000, 8, [1, 2, 3, 6, 12, 24]) * 3600000;
+    const stepMs = niceStep(spanMs / 3600000, narrow ? 4 : 8, [1, 2, 3, 6, 12, 24]) * 3600000;
     for (let tick = Math.ceil(view.x0 / stepMs) * stepMs; tick <= view.x1; tick += stepMs) {
       const x = xScale(g, tick);
       el("line", { x1: x, x2: x, y1: g.M.t, y2: g.height - g.M.b, stroke: "#eef2f5" }, gAx);
-      const t = el("text", { x, y: g.height - g.M.b + 16, "text-anchor": "middle", "font-size": 11, fill: "#5b6b7a" }, gAx);
-      t.textContent = fmtHour(tick);
+      label(x, fmtHour(tick), narrow);
     }
   } else if (spanDays < 500) {
-    const months = niceStep(spanDays, 8, [30, 61, 92, 183]);
+    const months = niceStep(spanDays, narrow ? 4 : 8, [30, 61, 92, 183]);
     let d = new Date(Date.UTC(y0.getUTCFullYear(), y0.getUTCMonth(), 1));
     while (d.getTime() <= view.x1) {
       if (d.getTime() >= view.x0) {
         const x = xScale(g, d.getTime());
         el("line", { x1: x, x2: x, y1: g.M.t, y2: g.height - g.M.b, stroke: "#eef2f5" }, gAx);
-        const t = el("text", { x, y: g.height - g.M.b + 16, "text-anchor": "middle", "font-size": 11, fill: "#5b6b7a" }, gAx);
-        t.textContent = fmtMonth(d.getTime());
+        label(x, fmtMonth(d.getTime()), false);
       }
       d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + Math.round(months / 30), 1));
     }
   } else {
-    const years = niceStep(spanDays / 365.25, 10, [1, 2, 5, 10, 20]);
+    const years = niceStep(spanDays / 365.25, narrow ? 5 : 10, [1, 2, 5, 10, 20]);
     for (let y = y0.getUTCFullYear(); y <= y1.getUTCFullYear() + 1; y++) {
       if (y % years !== 0) continue;
       const ms = Date.UTC(y, 0, 1);
       if (ms < view.x0 || ms > view.x1) continue;
       const x = xScale(g, ms);
       el("line", { x1: x, x2: x, y1: g.M.t, y2: g.height - g.M.b, stroke: "#eef2f5" }, gAx);
-      const t = el("text", { x, y: g.height - g.M.b + 16, "text-anchor": "middle", "font-size": 11, fill: "#5b6b7a" }, gAx);
-      t.textContent = y;
+      label(x, y, false);
     }
   }
-  // axis lines
   el("line", { x1: g.M.l, x2: W - g.M.r, y1: g.height - g.M.b, y2: g.height - g.M.b, stroke: "#c3ced8" }, gAx);
-  const unit = el("text", { x: 8, y: g.M.t + 4, "font-size": 11, fill: "#5b6b7a" }, gAx);
+  const unit = el("text", { x: narrow ? 4 : 8, y: g.M.t + 4, "font-size": axisFont, fill: "#5b6b7a" }, gAx);
   unit.textContent = isTemp ? "°C" : "cm";
 }
 
@@ -499,6 +564,7 @@ function tempDomain() {
 }
 
 function render() {
+  updateChartGeometry();
   for (const g of [chartW, chartT]) g.plotW = widthOf(g) - g.M.l - g.M.r;
 
   // ----- water level chart -----
@@ -544,8 +610,8 @@ function render() {
 const ov = $("overview");
 let ovViewport = null;
 function renderOverview() {
-  const W = widthOf({ svg: ov, M: { l: 56, r: 16 }, plotW: 0 });
-  const M = { l: 56, r: 16, t: 6, b: 6 };
+  const W = ov.clientWidth || ov.parentNode.clientWidth || 800;
+  const M = { l: chartW.M.l, r: chartW.M.r, t: 6, b: 6 };
   const pw = W - M.l - M.r, ph = 64 - M.t - M.b;
   ov.innerHTML = "";
   const X = ms => M.l + (ms - allStart) / (allEnd - allStart) * pw;
@@ -611,6 +677,13 @@ document.querySelectorAll("#rangeBtns button[data-y]").forEach(b => {
     else setView(allEnd - (+y) * 365.25 * DAY, allEnd);
   });
 });
+function zoomBy(factor) {
+  const center = (view.x0 + view.x1) / 2;
+  const span = (view.x1 - view.x0) * factor;
+  setView(center - span / 2, center + span / 2);
+}
+$("zoomOut").addEventListener("click", () => zoomBy(1.5));
+$("zoomIn").addEventListener("click", () => zoomBy(2 / 3));
 $("resetBtn").addEventListener("click", () => { yDom = current.yDefault.slice(); setView(allStart, allEnd); });
 $("fitY").addEventListener("click", () => {
   const off0 = msToOff(view.x0), off1 = msToOff(view.x1);
@@ -635,42 +708,71 @@ function attachNav(g) {
     ev.preventDefault();
     const rect = svg.getBoundingClientRect();
     const px = ev.clientX - rect.left;
-    const W = widthOf(g);
     const frac = Math.min(Math.max((px - g.M.l) / g.plotW, 0), 1);
     const anchor = view.x0 + frac * (view.x1 - view.x0);
     const f = ev.deltaY > 0 ? 1.25 : 0.8;
     const w = (view.x1 - view.x0) * f;
     setView(anchor - frac * w, anchor + (1 - frac) * w, true);
   }, { passive: false });
-  let dragging = false, startX = 0, startView = null, moved = false;
+  let dragging = false, startX = 0, startView = null;
   svg.addEventListener("mousedown", ev => {
-    dragging = true; moved = false; startX = ev.clientX;
+    dragging = true; startX = ev.clientX;
     startView = { ...view }; svg.style.cursor = "grabbing";
   });
   window.addEventListener("mousemove", ev => {
     if (!dragging) return;
     const dx = ev.clientX - startX;
-    if (Math.abs(dx) > 3) moved = true;
-    const W = widthOf(g);
     const dMs = -dx / g.plotW * (startView.x1 - startView.x0);
     setView(startView.x0 + dMs, startView.x1 + dMs, true);
   });
   window.addEventListener("mouseup", () => { dragging = false; svg.style.cursor = "crosshair"; });
   svg.addEventListener("dblclick", () => setView(allStart, allEnd));
-  // touch: single-finger pan
-  let touchX = null, touchView = null;
+  let touchX = null, touchY = null, touchView = null, touchPanning = false, pinch = null;
+  const fingerDistance = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  const resetTouch = () => { touchX = null; touchY = null; touchView = null; touchPanning = false; pinch = null; };
   svg.addEventListener("touchstart", ev => {
-    if (ev.touches.length === 1) { touchX = ev.touches[0].clientX; touchView = { ...view }; }
+    if (ev.touches.length === 2) {
+      const a = ev.touches[0], b = ev.touches[1];
+      const rect = svg.getBoundingClientRect();
+      const centerX = (a.clientX + b.clientX) / 2;
+      const frac = Math.min(Math.max((centerX - rect.left - g.M.l) / g.plotW, 0), 1);
+      pinch = { view: { ...view }, distance: Math.max(fingerDistance(a, b), 1),
+        anchor: view.x0 + frac * (view.x1 - view.x0) };
+      touchX = null; touchView = null; touchPanning = false;
+    } else if (ev.touches.length === 1) {
+      pinch = null;
+      touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY;
+      touchView = { ...view }; touchPanning = false;
+    } else resetTouch();
   }, { passive: true });
   svg.addEventListener("touchmove", ev => {
-    if (touchX != null && ev.touches.length === 1) {
-      const dx = ev.touches[0].clientX - touchX;
-      const dMs = -dx / g.plotW * (touchView.x1 - touchView.x0);
-      setView(touchView.x0 + dMs, touchView.x1 + dMs, true);
+    if (ev.touches.length === 2 && pinch) {
       ev.preventDefault();
+      const a = ev.touches[0], b = ev.touches[1];
+      const rect = svg.getBoundingClientRect();
+      const centerX = (a.clientX + b.clientX) / 2;
+      const frac = Math.min(Math.max((centerX - rect.left - g.M.l) / g.plotW, 0), 1);
+      const scale = pinch.distance / Math.max(fingerDistance(a, b), 1);
+      const span = Math.min(Math.max((pinch.view.x1 - pinch.view.x0) * scale, 2 * 60 * 60 * 1000), allEnd - allStart);
+      setView(pinch.anchor - frac * span, pinch.anchor + (1 - frac) * span, true);
+      return;
     }
+    if (touchX == null || !touchView || ev.touches.length !== 1) return;
+    const dx = ev.touches[0].clientX - touchX, dy = ev.touches[0].clientY - touchY;
+    if (!touchPanning && Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    if (!touchPanning && Math.abs(dy) > Math.abs(dx)) { touchX = null; touchView = null; return; }
+    touchPanning = true;
+    const dMs = -dx / g.plotW * (touchView.x1 - touchView.x0);
+    setView(touchView.x0 + dMs, touchView.x1 + dMs, true);
+    ev.preventDefault();
   }, { passive: false });
-  svg.addEventListener("touchend", () => { touchX = null; });
+  svg.addEventListener("touchend", ev => {
+    if (ev.touches.length === 1 && pinch) {
+      pinch = null; touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY;
+      touchView = { ...view }; touchPanning = false;
+    } else if (ev.touches.length === 0) resetTouch();
+  });
+  svg.addEventListener("touchcancel", resetTouch);
 }
 attachNav(chartW);
 attachNav(chartT);
@@ -678,19 +780,22 @@ attachNav(chartT);
 // overview navigation
 (function () {
   let drag = false, startX = 0, startView = null;
-  const W = () => ov.clientWidth || 800;
-  const M = { l: 56, r: 16 };
-  const pw = () => W() - M.l - M.r;
+  const W = () => ov.clientWidth || ov.parentNode.clientWidth || 800;
+  const margins = () => ({ l: chartW.M.l, r: chartW.M.r });
+  const pw = () => W() - margins().l - margins().r;
   const msAt = clientX => {
-    const rect = ov.getBoundingClientRect();
-    const frac = (clientX - rect.left - M.l) / pw();
+    const rect = ov.getBoundingClientRect(), m = margins();
+    const frac = (clientX - rect.left - m.l) / pw();
     return allStart + Math.min(Math.max(frac, 0), 1) * (allEnd - allStart);
+  };
+  const centerAt = clientX => {
+    const c = msAt(clientX), w = view.x1 - view.x0;
+    setView(c - w / 2, c + w / 2);
   };
   ov.addEventListener("mousedown", ev => {
     drag = true; startX = ev.clientX; startView = { ...view };
-    if (ev.target !== ovViewport) {          // click outside viewport -> center there
-      const c = msAt(ev.clientX), w = view.x1 - view.x0;
-      setView(c - w / 2, c + w / 2);
+    if (ev.target !== ovViewport) {
+      centerAt(ev.clientX);
       startView = { ...view }; startX = ev.clientX;
     }
   });
@@ -700,6 +805,26 @@ attachNav(chartT);
     setView(startView.x0 + dMs, startView.x1 + dMs, true);
   });
   window.addEventListener("mouseup", () => drag = false);
+  let touch = null;
+  ov.addEventListener("touchstart", ev => {
+    if (ev.touches.length !== 1) { touch = null; return; }
+    const point = ev.touches[0];
+    if (ev.target !== ovViewport) centerAt(point.clientX);
+    touch = { x: point.clientX, y: point.clientY, view: { ...view }, panning: false };
+  }, { passive: true });
+  ov.addEventListener("touchmove", ev => {
+    if (!touch || ev.touches.length !== 1) return;
+    const dx = ev.touches[0].clientX - touch.x, dy = ev.touches[0].clientY - touch.y;
+    if (!touch.panning && Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    if (!touch.panning && Math.abs(dy) > Math.abs(dx)) { touch = null; return; }
+    touch.panning = true;
+    const dMs = dx / pw() * (allEnd - allStart);
+    setView(touch.view.x0 + dMs, touch.view.x1 + dMs, true);
+    ev.preventDefault();
+  }, { passive: false });
+  const endTouch = () => { touch = null; };
+  ov.addEventListener("touchend", endTouch);
+  ov.addEventListener("touchcancel", endTouch);
 })();
 
 // ---------- tooltip ----------
@@ -715,7 +840,8 @@ function nearest(xs, rows, off, maxDistDays) {
 }
 function attachTooltip(g, boxId, ttId, kind) {
   const svg = g.svg, tt = $(ttId), box = $(boxId);
-  svg.addEventListener("mousemove", ev => {
+  let touchStart = null;
+  function showTooltip(ev) {
     if (ev.buttons) { tt.style.display = "none"; return; }
     const rect = svg.getBoundingClientRect();
     const px = ev.clientX - rect.left;
@@ -778,12 +904,43 @@ function attachTooltip(g, boxId, ttId, kind) {
     tt.innerHTML = html;
     tt.style.display = "block";
     const bx = box.getBoundingClientRect();
+    const ttWidth = tt.offsetWidth || Math.min(280, Math.max(0, bx.width - 16));
+    const ttHeight = tt.offsetHeight || 120;
     let left = ev.clientX - bx.left + 14;
-    if (left + tt.offsetWidth > bx.width) left = ev.clientX - bx.left - tt.offsetWidth - 14;
+    if (left + ttWidth > bx.width - 8) left = ev.clientX - bx.left - ttWidth - 14;
+    left = Math.max(8, Math.min(left, Math.max(8, bx.width - ttWidth - 8)));
+    let top = ev.clientY - bx.top + 12;
+    if (top + ttHeight > bx.height - 8) top = ev.clientY - bx.top - ttHeight - 12;
+    top = Math.max(8, Math.min(top, Math.max(8, bx.height - ttHeight - 8)));
     tt.style.left = left + "px";
-    tt.style.top = (ev.clientY - bx.top + 12) + "px";
-  });
+    tt.style.top = top + "px";
+  }
+  svg.addEventListener("mousemove", showTooltip);
   svg.addEventListener("mouseleave", () => { tt.style.display = "none"; g.gCross.innerHTML = ""; });
+  svg.addEventListener("touchstart", ev => {
+    if (ev.touches.length === 1) {
+      const point = ev.touches[0];
+      touchStart = { x: point.clientX, y: point.clientY, moved: false };
+      tt.style.display = "none";
+      g.gCross.innerHTML = "";
+    } else touchStart = null;
+  }, { passive: true });
+  svg.addEventListener("touchmove", ev => {
+    if (!touchStart || ev.touches.length !== 1) return;
+    const point = ev.touches[0];
+    if (Math.hypot(point.clientX - touchStart.x, point.clientY - touchStart.y) > 8) {
+      touchStart.moved = true;
+      tt.style.display = "none";
+    }
+  }, { passive: true });
+  svg.addEventListener("touchend", ev => {
+    if (!touchStart || ev.touches.length) { touchStart = null; return; }
+    const point = ev.changedTouches[0];
+    const tap = !touchStart.moved && Math.hypot(point.clientX - touchStart.x, point.clientY - touchStart.y) <= 8;
+    touchStart = null;
+    if (tap) showTooltip({ clientX: point.clientX, clientY: point.clientY, buttons: 0 });
+  });
+  svg.addEventListener("touchcancel", () => { touchStart = null; tt.style.display = "none"; });
 }
 attachTooltip(chartW, "boxW", "ttW", "w");
 attachTooltip(chartT, "boxT", "ttT", "t");
@@ -931,7 +1088,7 @@ async function loadLiveData() {
 }
 
 // ---------- go ----------
-window.addEventListener("resize", () => render());
+window.addEventListener("resize", () => { hideTooltips(); render(); });
 $("refreshLive").addEventListener("click", loadLiveData);
 const stationSelect = $("stationSelect");
 for (const station of STATIONS) {
